@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 213 40% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 213 40% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 40% 12%;
+
+    --primary: 210 72% 28%;
+    --primary-foreground: 0 0% 100%;
+
+    --primary-light: 207 68% 42%;
+    --primary-dark: 213 78% 18%;
+
+    --secondary: 145 42% 38%;
+    --secondary-foreground: 0 0% 100%;
+
+    --secondary-light: 140 38% 52%;
+
+    --muted: 210 20% 95%;
+    --muted-foreground: 213 16% 46%;
+
+    --accent: 145 42% 38%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 210 72% 28%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --font-display: 'Noto Kufi Arabic', sans-serif;
+    --font-body: 'Noto Sans Arabic', sans-serif;
+    --font-display-en: 'Poppins', sans-serif;
+    --font-body-en: 'Inter', sans-serif;
+
+    --gradient-brand: linear-gradient(135deg, hsl(213 78% 18%), hsl(210 72% 28%), hsl(207 68% 42%));
+    --gradient-brand-horizontal: linear-gradient(90deg, hsl(207 68% 42%), hsl(210 72% 28%), hsl(213 78% 18%));
+    --gradient-hero: linear-gradient(180deg, hsl(210 72% 28% / 0.9), hsl(213 78% 18% / 0.95));
+    --gradient-green: linear-gradient(135deg, hsl(145 42% 38%), hsl(140 38% 52%));
+
+    --shadow-card: 0 4px 24px -4px hsl(210 72% 28% / 0.08);
+    --shadow-elevated: 0 12px 40px -8px hsl(210 72% 28% / 0.15);
+    --shadow-glow: 0 0 40px hsl(210 72% 28% / 0.12);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-body);
+  }
+
+  html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4, html[dir="rtl"] h5, html[dir="rtl"] h6 {
+    font-family: var(--font-display);
+  }
+
+  html[dir="ltr"] body {
+    font-family: var(--font-body-en);
+  }
+
+  html[dir="ltr"] h1, html[dir="ltr"] h2, html[dir="ltr"] h3, html[dir="ltr"] h4, html[dir="ltr"] h5, html[dir="ltr"] h6 {
+    font-family: var(--font-display-en);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .gradient-brand {
+    background: var(--gradient-brand);
+  }
+  .gradient-brand-horizontal {
+    background: var(--gradient-brand-horizontal);
+  }
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  .gradient-green {
+    background: var(--gradient-green);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .text-gradient-brand {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Floating animation for decorations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(3deg); }
+}
+
+@keyframes float-reverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(20px) rotate(-3deg); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.05; }
+  50% { opacity: 0.12; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 8s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
+}
+
+/* Counter animation */
+@property --num {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
